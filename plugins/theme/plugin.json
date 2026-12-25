@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.theme",
+	"version": "0.1.0",
+	"title": "Obsidian Theme",
+	"description": "A quiet look for all of Pi Roam: obsidian and graphite layers, quiet hairlines, one restrained cyan, in dark and light.",
+	"icon": "visibility",
+	"requires": ["pi.chrome"]
+}

@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.test-yes-no",
+	"version": "0.1.0",
+	"title": "Yes or no",
+	"description": "For Needs Me's tests: a tool whose call waits until a person says yes or no."
+}

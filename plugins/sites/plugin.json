@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.sites",
+	"version": "0.1.0",
+	"title": "Sites",
+	"description": "Small static sites kept on this Pi: agents and people save a page and share its address. Public only once you name a public address; a leak guard refuses pages that hold secrets.",
+	"icon": "public",
+	"requires": ["pi.coding", "pi.html-widgets", "pi.layout", "pi.markdown-documents"]
+}

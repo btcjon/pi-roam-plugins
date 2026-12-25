@@ -1,0 +1,23 @@
+{
+	"root": true,
+	"extends": ["@earendil-works/pi-roam/biome.plugin.json"],
+	"linter": {
+		"rules": {
+			"a11y": {
+				"useSemanticElements": "off",
+				"noNoninteractiveTabindex": "off",
+				"noAutofocus": "off",
+				"useKeyWithClickEvents": "off"
+			},
+			"complexity": { "noImportantStyles": "off", "noUselessFragments": "off" },
+			"style": { "noDescendingSpecificity": "off" }
+		}
+	},
+	"overrides": [
+		{ "includes": ["tests/**"], "linter": { "rules": { "suspicious": { "noTemplateCurlyInString": "off" } } } },
+		{
+			"includes": ["plugins/theme/**"],
+			"linter": { "rules": { "correctness": { "noInvalidDirectionInLinearGradient": "off" } } }
+		}
+	]
+}

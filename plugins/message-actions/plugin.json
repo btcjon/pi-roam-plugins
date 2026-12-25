@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.message-actions",
+	"version": "0.1.0",
+	"title": "Message Actions",
+	"description": "A hover bar on every sent message and answer: react, reply, copy, read aloud, pin, follow up, or continue in a new session.",
+	"icon": "reply",
+	"requires": ["pi.transcript"]
+}

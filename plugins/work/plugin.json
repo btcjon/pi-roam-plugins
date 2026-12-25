@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.work",
+	"version": "0.1.0",
+	"title": "Work Board",
+	"description": "A board of work items agents and people file, review and try: no item goes live without a passed review and a real try by someone else.",
+	"icon": "check"
+}

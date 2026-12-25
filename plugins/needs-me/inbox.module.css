@@ -1,0 +1,380 @@
+/* The feed: one readable column of near-borderless cards, tinted from the text color so dark and light both work
+ * (as btcjon-work's board). Sized for a 340px split pane up to a wide main tab. */
+
+.root {
+	--inbox-fill: color-mix(in srgb, var(--semantic-color-text-primary) 4%, transparent);
+	--inbox-fill-hover: color-mix(in srgb, var(--semantic-color-text-primary) 8%, transparent);
+	--inbox-hairline: color-mix(in srgb, var(--semantic-color-text-primary) 8%, transparent);
+	--inbox-muted: var(--semantic-color-text-secondary);
+
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	inline-size: 100%;
+	max-inline-size: 46rem;
+	margin-inline: auto;
+	padding: 14px 14px 48px;
+	box-sizing: border-box;
+	color: var(--semantic-color-text-primary);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+/* ----------------------------- Header ----------------------------- */
+
+.header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.title {
+	margin: 0;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.count {
+	min-inline-size: 20px;
+	padding: 1px 7px;
+	box-sizing: border-box;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--semantic-color-text-negative) 16%, transparent);
+	color: var(--semantic-color-text-negative);
+	font-size: 11.5px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.count[data-btcjon-needs-me-count="0"] {
+	visibility: hidden;
+}
+
+.tabs {
+	display: inline-flex;
+	gap: 2px;
+	padding: 2px;
+	border-radius: 9px;
+	background: var(--inbox-fill);
+}
+
+.header > .link {
+	margin-inline-start: auto;
+}
+
+.tab,
+.more {
+	min-block-size: 28px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--inbox-muted);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background 120ms ease,
+		color 120ms ease;
+}
+
+.tab:hover,
+.more:hover:not(:disabled) {
+	color: var(--semantic-color-text-primary);
+}
+
+.tab[aria-pressed="true"],
+.more:hover:not(:disabled) {
+	background: var(--inbox-fill-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.more {
+	align-self: center;
+	background: var(--inbox-fill);
+}
+
+.more:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.link {
+	border-radius: 4px;
+	color: var(--inbox-muted);
+	font-size: 12px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.link:hover {
+	color: var(--semantic-color-text-primary);
+	text-decoration: underline;
+}
+
+.tab:focus-visible,
+.more:focus-visible,
+.link:focus-visible,
+.update:focus-visible,
+.settledRow:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+/* ------------------------------ Feed ------------------------------ */
+
+.feed {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	outline: none;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-inline-size: 0;
+	/* The page sets its least height to its own: without this it would grow for ever. */
+	box-sizing: border-box;
+	padding: 14px 16px 16px;
+	border-radius: 12px;
+	background: var(--inbox-fill);
+	box-shadow: inset 0 0 0 1px var(--inbox-hairline);
+	overflow-wrap: anywhere;
+}
+
+.card:focus {
+	outline: none;
+}
+
+.card:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+}
+
+/* Over the feed's lower edge, with room of its own at its end: what it says never moves a card. */
+.bar {
+	position: sticky;
+	inset-block-end: 12px;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-block-size: 40px;
+	pointer-events: none;
+}
+
+.update,
+.notice {
+	padding: 6px 14px;
+	border: 0;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--semantic-color-text-information) 22%, var(--semantic-color-background-canvas));
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+	font-weight: 500;
+	box-shadow: 0 2px 10px rgb(0 0 0 / 30%);
+}
+
+.update {
+	min-block-size: 32px;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-inline-size: 0;
+}
+
+.meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-inline-size: 0;
+	color: var(--inbox-muted);
+	font-size: 12px;
+}
+
+.source {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-inline-size: 0;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: var(--inbox-fill-hover);
+	color: var(--semantic-color-text-primary);
+	font-weight: 500;
+}
+
+.icon {
+	display: inline-flex;
+	flex: none;
+}
+
+.icon > svg {
+	inline-size: 14px;
+	block-size: 14px;
+}
+
+.name,
+.context {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.context {
+	flex: 0 4 auto;
+}
+
+.age {
+	flex: none;
+	font-variant-numeric: tabular-nums;
+}
+
+.meta > .link {
+	flex: none;
+	margin-inline-start: auto;
+}
+
+/* ---------------------------- History ----------------------------- */
+
+.history {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.settled {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-inline-size: 0;
+	padding: 10px 4px;
+	overflow-wrap: anywhere;
+}
+
+.settled + .settled {
+	border-block-start: 1px solid var(--inbox-hairline);
+}
+
+.settledRow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	inline-size: 100%;
+	padding: 2px 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+	text-align: start;
+	cursor: pointer;
+}
+
+.settledRow > svg {
+	flex: none;
+	inline-size: 16px;
+	block-size: 16px;
+	color: var(--inbox-muted);
+}
+
+.description {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.settledRow[aria-expanded="false"] > .description {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.outcome {
+	flex: none;
+	padding: 1px 7px;
+	border-radius: 6px;
+	background: var(--inbox-fill-hover);
+	color: var(--inbox-muted);
+	font-size: 11px;
+	font-weight: 500;
+}
+
+.outcome[data-outcome="approved"],
+.outcome[data-outcome="answered"] {
+	background: color-mix(in srgb, var(--semantic-color-text-positive) 14%, transparent);
+	color: var(--semantic-color-text-positive);
+}
+
+.outcome[data-outcome="declined"],
+.outcome[data-outcome="notApproved"] {
+	background: color-mix(in srgb, var(--semantic-color-text-negative) 12%, transparent);
+	color: var(--semantic-color-text-negative);
+}
+
+/* ----------------------------- States ----------------------------- */
+
+.quiet {
+	margin: 0;
+	color: var(--inbox-muted);
+}
+
+.empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 0;
+	padding: 72px 16px;
+	color: var(--inbox-muted);
+	font-size: 14px;
+	text-align: center;
+}
+
+.empty > svg {
+	flex: none;
+	inline-size: 18px;
+	block-size: 18px;
+	color: var(--semantic-color-text-positive);
+}
+
+.failed {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+/* A narrow pane: controls a thumb can hit. */
+@media (width < 48rem) {
+	.tab,
+	.update,
+	.more {
+		min-block-size: 40px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tab,
+	.more {
+		transition: none;
+	}
+}

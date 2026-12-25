@@ -1,0 +1,259 @@
+/* What tokens can't say. Elanor's CSS is layered and this isn't, so a rule here wins over Elanor at any specificity;
+ * `:where()` keeps it at none, so every plugin's own class wins over it. No sizes and no outlines. Elanor's own look
+ * stays under forced colours. */
+
+:where(:root) {
+	accent-color: var(--semantic-color-background-fill-selected);
+}
+
+::selection {
+	background: var(--btcjon-selection);
+}
+
+@media (forced-colors: none) {
+	/* Planes: chrome sinks below the page, popups rise above it. The tokens change on the element, so what stands inside
+	 * on "canvas" or "surface" (a sticky head, a field, a fade) matches it. */
+	:where([data-coding-sidebar]) {
+		--semantic-color-background-canvas: var(--btcjon-sunken);
+		--semantic-color-background-surface: var(--btcjon-sunken);
+	}
+
+	:where([data-pane-tabs], [data-coding-strip]) {
+		--semantic-color-background-surface: var(--btcjon-sunken);
+	}
+
+	:where(
+			[class*="popover-module_popup"],
+			[class*="modal-module_popup"],
+			[class*="drawer-module_popup"],
+			[class*="search-dialog-module_popup"]
+		) {
+		--semantic-color-background-canvas: var(--btcjon-raised);
+	}
+
+	:where(
+			[class*="menu-module_popup"],
+			[class*="dropdown-module_popup"],
+			[class*="suggestions-module_popup"],
+			[class*="tooltip-module_popup"]
+		) {
+		--semantic-color-background-surface: var(--btcjon-raised);
+	}
+
+	:where(
+			[class*="popover-module_popup"],
+			[class*="menu-module_popup"],
+			[class*="dropdown-module_popup"],
+			[class*="suggestions-module_popup"]
+		) {
+		border-radius: var(--semantic-dimension-radius-medium);
+	}
+
+	:where([class*="modal-module_popup"], [class*="search-dialog-module_popup"]) {
+		border-radius: var(--semantic-dimension-radius-large);
+	}
+
+	/* Buttons: ink for the main one, a quiet fill for the second, words alone for the third. `^=` and the space keep
+	 * `icon-button-module_root` out. */
+	:where([class^="button-module_root"], [class*=" button-module_root"]):where([data-semantic="neutral"]) {
+		&:where([data-hierarchy="primary"]) {
+			--button-fill: var(--semantic-color-background-fill-inverse);
+			--button-fill-hover: var(--semantic-color-background-fill-inverse-hover);
+			--button-fill-active: var(--semantic-color-background-fill-inverse-active);
+			box-shadow: 0 1px 2px oklch(0% 0 0 / 0.16);
+			color: var(--semantic-color-text-on-inverse-fill);
+		}
+
+		&:where([data-hierarchy="secondary"]) {
+			--button-fill: var(--semantic-color-background-fill-secondary);
+			--button-fill-hover: var(--semantic-color-background-fill-secondary-hover);
+			--button-fill-active: var(--semantic-color-background-fill-secondary-active);
+			box-shadow: inset 0 0 0 var(--semantic-dimension-border-width-default) var(--semantic-color-border-edge);
+			color: var(--semantic-color-text-primary);
+		}
+
+		&:where([data-hierarchy="tertiary"]) {
+			color: var(--semantic-color-text-on-secondary-fill);
+		}
+	}
+
+	:where([class^="button-module_root"], [class*=" button-module_root"]):where([data-hierarchy="secondary"]) {
+		&:where([data-semantic="negative"]) {
+			--button-fill: var(--semantic-color-background-fill-ghost-negative-hover);
+			--button-fill-hover: var(--semantic-color-background-fill-ghost-negative-active);
+			box-shadow: inset 0 0 0 var(--semantic-dimension-border-width-default)
+				color-mix(in oklab, var(--semantic-color-border-negative) 35%, transparent);
+		}
+
+		&:where([data-semantic="positive"]) {
+			--button-fill: var(--semantic-color-background-fill-ghost-positive-hover);
+			--button-fill-hover: var(--semantic-color-background-fill-ghost-positive-active);
+			box-shadow: inset 0 0 0 var(--semantic-dimension-border-width-default)
+				color-mix(in oklab, var(--semantic-color-border-positive) 35%, transparent);
+		}
+	}
+
+	/* Links: the text's own weight of colour, the underline a hint until hovered. */
+	:where([class*="link-module_root"]) {
+		text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+		text-underline-offset: 0.18em;
+	}
+
+	:where([class*="link-module_root"]):where(:hover) {
+		text-decoration-color: currentColor;
+	}
+
+	/* Chips are pills, their × too. */
+	:where([class*="chip-module_root"]),
+	:where([class*="chip-module_root"] > [class*="chip-module_remove"]),
+	:where([class*="chip-module_root"] > [class*="chip-module_remove"])::before {
+		border-radius: var(--semantic-dimension-radius-full);
+	}
+
+	/* Tabs: the one in use reads first; the accent runs under it. */
+	:where([class*="tabs-module_tab"]):where(:not([data-active], :hover)) {
+		color: var(--semantic-color-text-secondary);
+	}
+
+	:where([class*="tabs-module_indicator"]) {
+		background: var(--semantic-color-background-fill-selected);
+	}
+
+	:where([class*="segmented-control-module_root"]) {
+		border-radius: calc(var(--semantic-dimension-radius-small) + var(--semantic-dimension-space-padding-xx-small));
+	}
+
+	:where([class*="segmented-control-module_item"][data-pressed]) {
+		background: var(--btcjon-thumb);
+		box-shadow: 0 1px 2px oklch(0% 0 0 / 0.14);
+	}
+
+	/* The composer and a person's messages: the page's softest shapes. */
+	:where([class*="composer-module_inputGroup"], [class*="composer-module_panel"], [class*="composer-module_scroll"]) {
+		--composer-radius: var(--semantic-dimension-radius-large);
+	}
+
+	:where([class*="composer-module_inputGroup"]):where(:focus-within) {
+		border-color: color-mix(in oklab, var(--semantic-color-focus-ring) 60%, transparent);
+	}
+
+	:where([class*="message-module_bubble"]) {
+		border-radius: var(--semantic-dimension-radius-large);
+	}
+
+	/* Stop, while the agent works: a round, quiet button, a solid stop glyph and a cyan ring. Fill and ring are the
+	 * button's `::before`; its fill is a plain disc, so turning the whole of it shows as the ring turning. The ring is even
+	 * and still unless motion is welcome. */
+	:where([data-composer-stop]) {
+		border-radius: var(--semantic-dimension-radius-full);
+		color: var(--semantic-color-icon-primary);
+	}
+
+	:where([data-composer-stop])::before {
+		--btcjon-stop-fill: var(--semantic-color-background-fill-secondary);
+		--btcjon-stop-ring: var(--semantic-color-background-fill-selected);
+		border: 1.5px solid var(--btcjon-stop-ring);
+		background: var(--btcjon-stop-fill);
+		box-shadow: none;
+	}
+
+	:where([data-composer-stop]:hover)::before {
+		--btcjon-stop-fill: var(--semantic-color-background-fill-secondary-hover);
+	}
+
+	:where([data-composer-stop]:active)::before {
+		--btcjon-stop-fill: var(--semantic-color-background-fill-secondary-active);
+	}
+
+	/* The icon is a hollow square: its box filled and cut to the square's outer edge makes it solid, its corners round. */
+	:where([data-composer-stop] > svg) {
+		background: currentColor;
+		clip-path: inset(27.5% round 2px);
+	}
+
+	/* The working mark (transcript, session rows, subagents): a cyan beacon in place of the braille comet.
+	 * `!important`, as the comet is the transcript plugin's own class, which `:where()` alone lets win. */
+	:where([data-working][aria-hidden]) {
+		animation: none !important;
+		background:
+			radial-gradient(circle closest-side, var(--semantic-color-background-fill-selected) 38%, transparent 46%),
+			radial-gradient(
+				circle closest-side,
+				color-mix(in oklab, var(--semantic-color-background-fill-selected) 28%, transparent) 72%,
+				transparent 82%
+			) !important;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:where([data-composer-stop])::before {
+			border-color: transparent;
+			background:
+				linear-gradient(var(--btcjon-stop-fill), var(--btcjon-stop-fill)) padding-box,
+				conic-gradient(
+					color-mix(in oklab, var(--btcjon-stop-ring) 22%, var(--btcjon-stop-fill)) 25%,
+					var(--btcjon-stop-ring) 92%,
+					color-mix(in oklab, var(--btcjon-stop-ring) 22%, var(--btcjon-stop-fill))
+				)
+				border-box;
+			animation: btcjon-spin 1.4s linear infinite;
+		}
+
+		:where([data-working][aria-hidden]) {
+			animation: btcjon-beacon 1s ease-in-out infinite alternate !important;
+		}
+	}
+
+	/* Small things keep small corners. */
+	:where([class*="checkbox-module_root"])::before,
+	:where([class*="inline-code-module_root"], [class*="keyboard-shortcut-module_key"]) {
+		border-radius: 0.25rem;
+	}
+
+	:where([class*="scroll-area-module_thumb"]) {
+		background: var(--btcjon-scrollbar);
+	}
+
+	:where([class*="scroll-area-module_thumb"]):where(:hover, :active) {
+		background: var(--btcjon-scrollbar-hover);
+	}
+
+	/* Keep native overlay scrollbars on macOS; don't force classic bars with scrollbar-width/scrollbar-color. */
+	@media (hover: hover) and (pointer: fine) {
+		@media (prefers-reduced-motion: no-preference) {
+			:where([class^="button-module_root"], [class*=" button-module_root"]) {
+				transition:
+					background-color var(--semantic-transition-feedback),
+					color var(--semantic-transition-feedback);
+			}
+
+			:where(
+					[class*="input-module_control"],
+					[class*="text-area-module_textarea"],
+					[class*="search-module_root"],
+					[class*="composer-module_inputGroup"]
+				) {
+				transition:
+					background-color var(--semantic-transition-feedback),
+					border-color var(--semantic-transition-feedback);
+			}
+		}
+	}
+}
+
+@keyframes btcjon-spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+@keyframes btcjon-beacon {
+	from {
+		opacity: 0.6;
+		scale: 0.8;
+	}
+
+	to {
+		opacity: 1;
+		scale: 1.1;
+	}
+}

@@ -1,0 +1,514 @@
+/* Sites: the Work board's calm, near-borderless surfaces, built from tints of the text color so dark and light both
+ * work. One column in a split pane, a grid in a wide tab. */
+
+.root {
+	--sites-fill: color-mix(in srgb, var(--semantic-color-text-primary) 5%, transparent);
+	--sites-fill-hover: color-mix(in srgb, var(--semantic-color-text-primary) 7%, transparent);
+	--sites-fill-active: color-mix(in srgb, var(--semantic-color-text-primary) 11%, transparent);
+	--sites-hairline: color-mix(in srgb, var(--semantic-color-text-primary) 8%, transparent);
+	--sites-muted: var(--semantic-color-text-secondary);
+	--sites-accent: var(--semantic-color-text-information);
+
+	container: sites / inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	inline-size: 100%;
+	max-inline-size: 72rem;
+	margin-inline: auto;
+	padding: 12px 12px 40px;
+	box-sizing: border-box;
+	color: var(--semantic-color-text-primary);
+	font-family: var(--semantic-font-family-ui);
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+/* ---------------------------- Controls ---------------------------- */
+
+.btn {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-block-size: 28px;
+	padding: 0 10px;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--sites-muted);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background 120ms ease,
+		color 120ms ease;
+}
+
+.btn > svg {
+	flex: none;
+	inline-size: 14px;
+	block-size: 14px;
+}
+
+.btn[data-tone="soft"] {
+	background: var(--sites-fill-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.btn[data-tone="accent"] {
+	background: color-mix(in srgb, var(--sites-accent) 15%, transparent);
+	color: var(--sites-accent);
+}
+
+.btn:hover:not(:disabled) {
+	background: var(--sites-fill-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.btn[data-tone="soft"]:hover:not(:disabled) {
+	background: var(--sites-fill-active);
+}
+
+.btn[data-tone="accent"]:hover:not(:disabled),
+.btn[data-tone="accent"][aria-expanded="true"] {
+	background: color-mix(in srgb, var(--sites-accent) 23%, transparent);
+	color: var(--sites-accent);
+}
+
+.btn[data-tone="danger"]:hover:not(:disabled),
+.btn[data-confirming] {
+	background: color-mix(in srgb, var(--semantic-color-text-negative) 11%, transparent);
+	color: var(--semantic-color-text-negative);
+}
+
+.btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.btn:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+.field {
+	inline-size: 100%;
+	min-inline-size: 0;
+	min-block-size: 32px;
+	margin: 0;
+	padding: 6px 10px;
+	box-sizing: border-box;
+	border: 0;
+	border-radius: 8px;
+	outline: none;
+	background: var(--sites-fill);
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+	transition:
+		background 120ms ease,
+		box-shadow 120ms ease;
+}
+
+textarea.field {
+	display: block;
+	resize: vertical;
+}
+
+.field.mono {
+	font-family: var(--semantic-font-family-code);
+	font-size: 12px;
+}
+
+.field::placeholder {
+	color: var(--sites-muted);
+	opacity: 0.8;
+}
+
+.field:hover {
+	background: var(--sites-fill-hover);
+}
+
+.field:focus {
+	background: var(--sites-fill-hover);
+	box-shadow: 0 0 0 2px var(--semantic-color-focus-halo);
+}
+
+/* ----------------------------- Header ----------------------------- */
+
+.header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.titleGroup {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.title {
+	margin: 0;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.countBadge {
+	min-inline-size: 18px;
+	padding: 1px 5px;
+	box-sizing: border-box;
+	border-radius: 6px;
+	background: var(--sites-fill);
+	color: var(--sites-muted);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.headerControls {
+	display: flex;
+	flex: 0 1 auto;
+	align-items: center;
+	gap: 6px;
+	min-inline-size: 0;
+}
+
+.search {
+	flex: 0 1 14rem;
+	min-block-size: 28px;
+	padding-block: 4px;
+}
+
+/* ------------------------- Form and empty ------------------------- */
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 4%, transparent);
+}
+
+.formRow {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+	gap: 10px;
+}
+
+.label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-inline-size: 0;
+	color: var(--sites-muted);
+	font-size: 11.5px;
+	font-weight: 500;
+}
+
+.formActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.hint {
+	flex: 1 1 14rem;
+	color: var(--sites-muted);
+	font-size: 11.5px;
+}
+
+.empty {
+	margin: 0;
+	padding: 32px 16px;
+	color: var(--sites-muted);
+	text-align: center;
+}
+
+/* ------------------------------ Cards ----------------------------- */
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-inline-size: 0;
+	padding: 12px 14px 8px;
+	border: 1px solid var(--sites-hairline);
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 2%, transparent);
+	transition: background 120ms ease;
+}
+
+.card:hover {
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 4%, transparent);
+}
+
+.cardHead,
+.meta {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-inline-size: 0;
+}
+
+.cardTitle {
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	overflow: hidden;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.status {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 5px;
+	color: var(--sites-muted);
+	font-size: 11px;
+}
+
+.dot {
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--semantic-color-text-secondary) 65%, transparent);
+}
+
+.dot[data-status="published"] {
+	background: var(--semantic-color-text-positive);
+}
+
+.description {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	color: var(--sites-muted);
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+
+.slug {
+	min-inline-size: 0;
+	padding: 1px 6px;
+	overflow: hidden;
+	border-radius: 6px;
+	background: var(--sites-fill);
+	color: var(--sites-muted);
+	font-family: var(--semantic-font-family-code);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.metaText {
+	flex: none;
+	color: var(--sites-muted);
+	font-size: 11.5px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* At the card's foot, whatever the length of the text above. */
+.cardActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	margin-block-start: auto;
+	padding-block-start: 4px;
+}
+
+/* ----------------------------- Preview ---------------------------- */
+
+.dialog {
+	inline-size: min(72rem, calc(100vw - 32px));
+	max-inline-size: none;
+	block-size: calc(100dvh - 48px);
+	max-block-size: none;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid var(--sites-hairline);
+	border-radius: 12px;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+}
+
+.dialog[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.dialog::backdrop {
+	background: color-mix(in srgb, var(--semantic-color-background-canvas) 70%, transparent);
+}
+
+.dialogHeader {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 8px 8px 14px;
+	border-block-end: 1px solid var(--sites-hairline);
+}
+
+.dialogTitle {
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	overflow: hidden;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* A page that sets no background expects a browser's own, light one. */
+.frame {
+	flex: 1;
+	inline-size: 100%;
+	min-block-size: 0;
+	border: 0;
+	background: Canvas;
+	color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn,
+	.field,
+	.card {
+		transition: none;
+	}
+}
+
+/* "Publish to Sites": how it went, over every page. */
+.toasts {
+	position: fixed;
+	z-index: 2147483647;
+	inset-inline: 16px;
+	inset-block-end: max(24px, env(safe-area-inset-bottom));
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+}
+
+.toast {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	max-inline-size: min(560px, 100%);
+	padding: 10px 14px;
+	border: 1px solid var(--semantic-color-border-edge, var(--semantic-color-border-secondary));
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--btcjon-raised, var(--semantic-color-background-canvas));
+	box-shadow: var(--semantic-shadow-popup);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	pointer-events: auto;
+}
+
+.toast[data-tone="failed"] {
+	color: var(--semantic-color-text-negative);
+}
+
+.toastAction {
+	flex: none;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-link);
+	cursor: pointer;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.toastAction:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+/* The tabs' ⋯ (pane-menu.tsx), as the layout plugin draws it. */
+.paneMenu {
+	align-self: center;
+	flex: none;
+	margin-inline: var(--semantic-dimension-space-padding-x-small);
+}
+
+/* In the window's top row it gives way like the built-in one, which its band sizes by a class of its own. */
+[data-title-row="up"] [data-top-band] > .paneMenu {
+	--host-menu-margin: calc(0 * var(--titlebar-area-height));
+	flex-shrink: 1;
+	margin-block-end: var(--host-menu-margin, var(--semantic-dimension-space-padding-x-small));
+	margin-inline: min(25%, var(--semantic-dimension-space-padding-x-small));
+	min-inline-size: 0;
+	overflow-x: clip;
+}
+
+.paneMenuPopup {
+	max-inline-size: min(calc(var(--semantic-dimension-size-max-width-popover) / 2), var(--available-width));
+}
+
+.paneMenuPopup [aria-current="true"] {
+	background: var(--semantic-color-background-fill-secondary-active);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.paneMenuPhone {
+	flex: none;
+	margin-inline: auto var(--semantic-dimension-space-padding-x-small);
+}
+
+.paneSheet {
+	--row-size: calc(var(--semantic-dimension-size-x-large) + var(--semantic-dimension-border-width-small));
+	display: flex;
+	flex-direction: column;
+	max-block-size: round(down, 70dvh, var(--row-size));
+}
+
+.paneSheet > :first-child {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.paneUnseen {
+	flex: none;
+	inline-size: var(--semantic-dimension-size-xx-small);
+	block-size: var(--semantic-dimension-size-xx-small);
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-icon-information);
+}
+
+.srOnly {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

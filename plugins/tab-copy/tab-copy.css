@@ -1,0 +1,70 @@
+[data-btcjon-tab-copy] {
+	min-width: 220px;
+	max-width: min(340px, calc(100vw - 16px));
+	background: color-mix(in oklab, var(--btcjon-raised, var(--semantic-color-background-surface)) 88%, transparent);
+	-webkit-backdrop-filter: blur(16px) saturate(1.3);
+	backdrop-filter: blur(16px) saturate(1.3);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* The row's own label span: the name, then the start of what it copies. */
+[data-btcjon-tab-copy] :has(> [data-value]) {
+	display: flex;
+	flex: 1;
+	gap: 16px;
+	align-items: baseline;
+	justify-content: space-between;
+	min-width: 0;
+}
+
+[data-btcjon-tab-copy] [data-label] {
+	flex: none;
+}
+
+[data-btcjon-tab-copy] [data-value] {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--semantic-color-text-secondary);
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+[data-btcjon-tab-copied] {
+	position: fixed;
+	z-index: 2147483647;
+	padding: 4px 10px;
+	border: 1px solid var(--semantic-color-border-edge, var(--semantic-color-border-secondary));
+	border-radius: 999px;
+	background: var(--btcjon-raised, var(--semantic-color-background-canvas));
+	box-shadow: var(--semantic-shadow-popup);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+[data-btcjon-tab-copied][data-failed] {
+	color: var(--semantic-color-text-negative);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-btcjon-tab-copied] {
+		animation: btcjon-tab-copied 1.2s ease-out both;
+	}
+
+	@keyframes btcjon-tab-copied {
+		0% {
+			opacity: 0;
+			transform: translateY(3px);
+		}
+		10%,
+		75% {
+			opacity: 1;
+			transform: none;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+}

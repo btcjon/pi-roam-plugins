@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.needs-me",
+	"version": "0.1.0",
+	"title": "Needs Me",
+	"description": "The Inbox as one feed: every request waiting for you shows as a full card you can answer in place, with a History tab of what was settled.",
+	"icon": "inbox",
+	"requires": ["pi.coding", "pi.things"]
+}

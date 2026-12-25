@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.tab-copy",
+	"version": "0.1.0",
+	"title": "Tab Copy",
+	"description": "Right-click a pane tab to copy its ID, path, link or title.",
+	"icon": "link",
+	"requires": ["pi.layout"]
+}

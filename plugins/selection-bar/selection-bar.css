@@ -1,0 +1,187 @@
+/* The composer's row for `below` parts keeps no room for the bar's empty anchor alone. */
+[data-composer-below]:not(:has(> * > :not([data-btcjon-selection-anchor]))) {
+	display: none;
+}
+
+::highlight(btcjon-selection-bar) {
+	background-color: var(--btcjon-selection, Highlight);
+}
+
+[data-btcjon-selection-bar] {
+	position: fixed;
+	inset: auto;
+	box-sizing: border-box;
+	height: 36px;
+	max-width: calc(100vw - 16px);
+	margin: 0;
+	padding: 3px;
+	border: 1px solid var(--semantic-color-border-edge, var(--semantic-color-border-secondary));
+	border-radius: 999px;
+	overflow: hidden;
+	background: color-mix(in oklab, var(--btcjon-raised, var(--semantic-color-background-canvas)) 86%, transparent);
+	-webkit-backdrop-filter: blur(16px) saturate(1.3);
+	backdrop-filter: blur(16px) saturate(1.3);
+	box-shadow: var(--semantic-shadow-popup);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+[data-btcjon-selection-bar]:popover-open {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+[data-btcjon-selection-bar] > div {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 2px;
+}
+
+[data-btcjon-selection-bar] i {
+	flex: none;
+	width: 1px;
+	height: 14px;
+	background: var(--semantic-color-border-edge, var(--semantic-color-border-secondary));
+}
+
+[data-btcjon-selection-bar] form {
+	flex: 0 1 168px;
+	min-width: 0;
+	margin: 0;
+}
+
+[data-btcjon-selection-bar] form[data-writing] {
+	flex-basis: 290px;
+}
+
+[data-btcjon-selection-bar] form[hidden] {
+	display: none;
+}
+
+[data-btcjon-selection-bar] input {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 28px;
+	padding: 0 8px 0 12px;
+	border: 0;
+	outline: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-overflow: ellipsis;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+[data-btcjon-selection-bar] input::placeholder {
+	color: var(--semantic-color-text-secondary);
+	opacity: 1;
+}
+
+[data-btcjon-selection-bar] button {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	padding: 0 9px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--semantic-color-text-on-secondary-fill, inherit);
+	font: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+[data-btcjon-selection-bar] button:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+[data-btcjon-selection-bar] button:active {
+	background: var(--semantic-color-background-fill-ghost-active);
+}
+
+[data-btcjon-selection-bar] button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+
+[data-btcjon-selection-bar] button[data-look] {
+	width: 28px;
+	padding: 0;
+}
+
+[data-btcjon-selection-bar] button[data-look="send"] {
+	background: var(--semantic-color-background-fill-inverse);
+	color: var(--semantic-color-text-on-inverse-fill);
+}
+
+[data-btcjon-selection-bar] button[data-look="send"]:hover {
+	background: var(--semantic-color-background-fill-inverse-hover);
+}
+
+[data-btcjon-selection-bar] button[aria-expanded="true"] svg {
+	transform: rotate(180deg);
+}
+
+[data-btcjon-selection-bar] svg {
+	width: 14px;
+	height: 14px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+[data-btcjon-selection-bar] [data-status] {
+	min-width: 0;
+	padding: 0 12px;
+	overflow: hidden;
+	color: var(--semantic-color-text-secondary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+[data-btcjon-selection-bar] [data-status="error"] {
+	max-width: 320px;
+	color: var(--semantic-color-text-negative);
+}
+
+/* A phone: the second set of actions takes the first one's place, and the field gives way before the buttons do. */
+@media (max-width: 560px) {
+	[data-btcjon-selection-bar][data-more] > [data-first] {
+		display: none;
+	}
+
+	[data-btcjon-selection-bar] button:not([data-look]) {
+		padding: 0 7px;
+	}
+}
+
+/* Safari zooms the page into a field with smaller text. */
+@media (pointer: coarse) {
+	[data-btcjon-selection-bar] input {
+		font-size: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-btcjon-selection-bar] {
+		animation: btcjon-selection-bar 120ms ease-out;
+	}
+
+	@keyframes btcjon-selection-bar {
+		from {
+			opacity: 0;
+			transform: translateY(3px);
+		}
+	}
+}

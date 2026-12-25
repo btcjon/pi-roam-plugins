@@ -1,0 +1,152 @@
+/* The message actions: a floating bar over a message's top end corner, and the marks under marked messages. Tints of the
+ * text colour, so dark and light both work. */
+
+/* The composer's footer gives a part a place in its row; this one draws nothing there. */
+span:has(> [data-btcjon-message-actions]) {
+	display: none;
+}
+
+.btcjon-message-actions {
+	--bar-hover: color-mix(in srgb, var(--semantic-color-text-primary) 8%, transparent);
+	--bar-active: color-mix(in srgb, var(--semantic-color-text-primary) 13%, transparent);
+
+	position: fixed;
+	inset-block-start: 0;
+	left: 0;
+	z-index: var(--semantic-number-layer-raised, 1);
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 1px;
+	block-size: 30px;
+	padding: 2px;
+	border: 1px solid color-mix(in srgb, var(--semantic-color-text-primary) 11%, transparent);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: color-mix(in srgb, var(--btcjon-raised, var(--semantic-color-background-canvas)) 88%, transparent);
+	backdrop-filter: blur(10px) saturate(1.2);
+	box-shadow:
+		0 1px 2px color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent),
+		0 6px 16px -6px color-mix(in srgb, var(--semantic-color-text-primary) 28%, transparent);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	/* Shown by its place (`web.tsx`). */
+	visibility: hidden;
+	user-select: none;
+}
+
+.btcjon-message-actions[data-shown] {
+	visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.btcjon-message-actions[data-shown] {
+		animation: btcjon-message-actions-in 90ms ease-out;
+	}
+}
+
+@keyframes btcjon-message-actions-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.btcjon-message-actions-button,
+.btcjon-message-actions-emoji {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 28px;
+	block-size: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.btcjon-message-actions-button svg {
+	inline-size: 16px;
+	block-size: 16px;
+}
+
+.btcjon-message-actions-face {
+	font-size: 14px;
+	line-height: 1;
+	filter: grayscale(1);
+	opacity: 0.75;
+}
+
+.btcjon-message-actions-button:hover .btcjon-message-actions-face,
+.btcjon-message-actions-button[data-popup-open] .btcjon-message-actions-face {
+	filter: none;
+	opacity: 1;
+}
+
+.btcjon-message-actions-button:hover,
+.btcjon-message-actions-button[data-popup-open] {
+	background: var(--bar-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.btcjon-message-actions-button:active {
+	background: var(--bar-active);
+}
+
+.btcjon-message-actions-button:focus-visible,
+.btcjon-message-actions-emoji:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+
+.btcjon-message-actions-note {
+	max-inline-size: 260px;
+	padding-inline: 6px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--semantic-color-text-primary);
+}
+
+.btcjon-message-actions-emojis {
+	display: flex;
+	gap: 2px;
+	inline-size: auto;
+	min-inline-size: 0;
+	padding: 4px;
+}
+
+.btcjon-message-actions-emoji {
+	inline-size: 32px;
+	block-size: 30px;
+	font-size: 17px;
+	line-height: 1;
+}
+
+.btcjon-message-actions-emoji:hover {
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 8%, transparent);
+}
+
+.btcjon-message-actions-emoji[aria-pressed="true"] {
+	background: color-mix(in srgb, var(--semantic-color-text-primary) 13%, transparent);
+}
+
+/* A marked message's marks, in a line under it. `--btcjon-message-marks` is set per message (`marksCss`); unset, there
+ * is no box. */
+[data-row-key][data-scroll-anchor^="entry:"]::after {
+	content: var(--btcjon-message-marks);
+	display: block;
+	padding-block-start: 4px;
+	font-size: 13px;
+	line-height: 18px;
+	letter-spacing: 1px;
+}
+
+[data-row-key][data-scroll-anchor^="entry:"]:has([data-transcript-user="own"])::after {
+	text-align: end;
+}
+
+@media print {
+	.btcjon-message-actions {
+		display: none;
+	}
+}

@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "btcjon.selection-bar",
+	"version": "0.1.0",
+	"title": "Selection Bar",
+	"description": "Select text in a reply: one slim pill below it to ask, quote, explain or improve. Enter sends at once.",
+	"icon": "edit",
+	"requires": ["pi.transcript"]
+}

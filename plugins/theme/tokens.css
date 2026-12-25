@@ -1,0 +1,211 @@
+/* This theme's values for Elanor's tokens. The tripled `:root` outranks the brand's `/tokens.css`, whichever loads first;
+ * a palette set inline on the root still wins. Dark stands twice, as in `/tokens.css`: the person's choice, then the
+ * device's scheme. Plain colours, no `light-dark()`: the home app's canvas reads tokens by script. */
+
+:root:root:root {
+	/* Softer corners, in steps: controls, popups and cards, sheets. */
+	--semantic-dimension-radius-small: 0.375rem;
+	--semantic-dimension-radius-medium: 0.625rem;
+	--semantic-dimension-radius-large: 0.875rem;
+
+	/* Headings a touch tighter; text keeps its spacing. */
+	--semantic-typography-heading-app-1-letter-spacing: -0.02em;
+	--semantic-typography-heading-app-2-letter-spacing: -0.018em;
+	--semantic-typography-heading-app-3-letter-spacing: -0.015em;
+	--semantic-typography-heading-app-4-letter-spacing: -0.01em;
+
+	--btcjon-sunken: oklch(96.8% 0.005 85);
+	--btcjon-raised: oklch(100% 0 0);
+	--btcjon-thumb: oklch(100% 0 0);
+	--btcjon-scrollbar: oklch(22% 0.01 265 / 0.2);
+	--btcjon-scrollbar-hover: oklch(22% 0.01 265 / 0.36);
+	--btcjon-selection: oklch(60% 0.09 220 / 0.22);
+	--semantic-shadow-popup: 0 1px 2px oklch(22% 0.01 265 / 0.06), 0 12px 32px -8px oklch(22% 0.01 265 / 0.18);
+	--semantic-shadow-sticky: 0 6px 12px -6px oklch(22% 0.01 265 / 0.12);
+	--semantic-color-background-activity: oklch(22% 0.01 265 / 0.04);
+	--semantic-color-background-backdrop: oklch(22% 0.01 265 / 0.28);
+	--semantic-color-background-canvas: oklch(98.8% 0.003 85);
+	--semantic-color-background-surface: oklch(97% 0.004 85);
+	--semantic-color-background-skeleton: oklch(92% 0.006 85);
+	--semantic-color-background-switch: oklch(58% 0.012 265);
+	--semantic-color-background-fill-secondary: oklch(95.6% 0.005 85);
+	--semantic-color-background-fill-secondary-hover: oklch(94% 0.006 85);
+	--semantic-color-background-fill-secondary-active: oklch(92% 0.007 85);
+	--semantic-color-background-fill-secondary-information: oklch(95% 0.016 220);
+	--semantic-color-background-fill-secondary-information-hover: oklch(93% 0.021 220);
+	--semantic-color-background-fill-secondary-information-active: oklch(91% 0.026 220);
+	--semantic-color-background-fill-inverse: oklch(24% 0.012 265);
+	--semantic-color-background-fill-inverse-hover: oklch(32% 0.012 265);
+	--semantic-color-background-fill-inverse-active: oklch(38% 0.012 265);
+	--semantic-color-background-fill-primary: oklch(46% 0.078 225);
+	--semantic-color-background-fill-primary-hover: oklch(42% 0.072 225);
+	--semantic-color-background-fill-primary-active: oklch(38% 0.065 225);
+	--semantic-color-background-fill-primary-information: oklch(46% 0.078 225);
+	--semantic-color-background-fill-primary-information-hover: oklch(42% 0.072 225);
+	--semantic-color-background-fill-primary-information-active: oklch(38% 0.065 225);
+	--semantic-color-background-fill-primary-neutral: oklch(50% 0.012 265);
+	--semantic-color-background-fill-primary-neutral-hover: oklch(46% 0.012 265);
+	--semantic-color-background-fill-primary-neutral-active: oklch(42% 0.012 265);
+	--semantic-color-background-fill-selected: oklch(52% 0.088 222);
+	--semantic-color-background-fill-selected-hover: oklch(48% 0.082 222);
+	--semantic-color-background-fill-selected-active: oklch(44% 0.076 222);
+	--semantic-color-background-fill-ghost-hover: oklch(22% 0.01 265 / 0.05);
+	--semantic-color-background-fill-ghost-active: oklch(22% 0.01 265 / 0.09);
+	--semantic-color-background-fill-ghost-neutral-hover: oklch(22% 0.01 265 / 0.05);
+	--semantic-color-background-fill-ghost-neutral-active: oklch(22% 0.01 265 / 0.09);
+	--semantic-color-background-fill-ghost-information-hover: oklch(46% 0.078 225 / 0.08);
+	--semantic-color-background-fill-ghost-information-active: oklch(46% 0.078 225 / 0.14);
+	--semantic-color-border-edge: oklch(22% 0.01 265 / 0.1);
+	--semantic-color-border-primary: oklch(60% 0.012 265);
+	--semantic-color-border-secondary: oklch(91.5% 0.006 85);
+	--semantic-color-border-information: oklch(55% 0.085 222);
+	--semantic-color-focus-ring: oklch(52% 0.088 222);
+	--semantic-color-focus-halo: oklch(52% 0.088 222 / 0.75);
+	--semantic-color-text-primary: oklch(23% 0.012 265);
+	--semantic-color-text-secondary: oklch(48% 0.012 265);
+	--semantic-color-text-link: oklch(44% 0.065 228);
+	--semantic-color-text-information: oklch(45% 0.076 225);
+	--semantic-color-text-on-inverse-fill: oklch(98.5% 0.003 85);
+	--semantic-color-text-on-secondary-fill: oklch(43% 0.012 265);
+	--semantic-color-text-on-secondary-fill-information: oklch(42% 0.07 225);
+	--semantic-color-text-message-sender-1: oklch(45% 0.076 225);
+	--semantic-color-text-code: oklch(34% 0.012 265);
+	--semantic-color-text-code-comment: oklch(48% 0.012 265);
+	--semantic-color-text-code-punctuation: oklch(46% 0.012 265);
+	--semantic-color-text-code-keyword: oklch(45% 0.076 225);
+}
+
+:root:root:root[data-color-scheme="dark"] {
+	--btcjon-sunken: oklch(14.5% 0.007 265);
+	--btcjon-raised: oklch(22% 0.01 265);
+	--btcjon-thumb: oklch(33% 0.012 265);
+	--btcjon-scrollbar: oklch(96% 0.005 265 / 0.18);
+	--btcjon-scrollbar-hover: oklch(96% 0.005 265 / 0.32);
+	--btcjon-selection: oklch(74% 0.085 215 / 0.28);
+	--semantic-shadow-popup: 0 1px 2px oklch(0% 0 0 / 0.3), 0 12px 32px -8px oklch(0% 0 0 / 0.6);
+	--semantic-shadow-sticky: 0 6px 12px -6px oklch(0% 0 0 / 0.4);
+	--semantic-color-background-activity: oklch(96% 0.005 265 / 0.04);
+	--semantic-color-background-backdrop: oklch(8% 0.005 265 / 0.6);
+	--semantic-color-background-canvas: oklch(17.5% 0.008 265);
+	--semantic-color-background-surface: oklch(20% 0.009 265);
+	--semantic-color-background-skeleton: oklch(27% 0.01 265);
+	--semantic-color-background-switch: oklch(56% 0.012 265);
+	--semantic-color-background-fill-secondary: oklch(23.5% 0.01 265);
+	--semantic-color-background-fill-secondary-hover: oklch(26.5% 0.011 265);
+	--semantic-color-background-fill-secondary-active: oklch(30% 0.012 265);
+	--semantic-color-background-fill-secondary-information: oklch(27% 0.032 222);
+	--semantic-color-background-fill-secondary-information-hover: oklch(30% 0.037 222);
+	--semantic-color-background-fill-secondary-information-active: oklch(33.5% 0.042 222);
+	--semantic-color-background-fill-inverse: oklch(94% 0.005 265);
+	--semantic-color-background-fill-inverse-hover: oklch(87% 0.007 265);
+	--semantic-color-background-fill-inverse-active: oklch(81% 0.008 265);
+	--semantic-color-background-fill-primary: oklch(48% 0.075 225);
+	--semantic-color-background-fill-primary-hover: oklch(52% 0.08 225);
+	--semantic-color-background-fill-primary-active: oklch(45% 0.07 225);
+	--semantic-color-background-fill-primary-information: oklch(48% 0.075 225);
+	--semantic-color-background-fill-primary-information-hover: oklch(52% 0.08 225);
+	--semantic-color-background-fill-primary-information-active: oklch(45% 0.07 225);
+	--semantic-color-background-fill-primary-neutral: oklch(44% 0.012 265);
+	--semantic-color-background-fill-primary-neutral-hover: oklch(49% 0.012 265);
+	--semantic-color-background-fill-primary-neutral-active: oklch(53% 0.012 265);
+	--semantic-color-background-fill-selected: oklch(74% 0.085 215);
+	--semantic-color-background-fill-selected-hover: oklch(78% 0.085 215);
+	--semantic-color-background-fill-selected-active: oklch(70% 0.08 215);
+	--semantic-color-background-fill-ghost-hover: oklch(96% 0.005 265 / 0.06);
+	--semantic-color-background-fill-ghost-active: oklch(96% 0.005 265 / 0.1);
+	--semantic-color-background-fill-ghost-neutral-hover: oklch(96% 0.005 265 / 0.06);
+	--semantic-color-background-fill-ghost-neutral-active: oklch(96% 0.005 265 / 0.1);
+	--semantic-color-background-fill-ghost-information-hover: oklch(78% 0.09 215 / 0.1);
+	--semantic-color-background-fill-ghost-information-active: oklch(78% 0.09 215 / 0.16);
+	--semantic-color-border-edge: oklch(96% 0.005 265 / 0.09);
+	--semantic-color-border-primary: oklch(54% 0.012 265);
+	--semantic-color-border-secondary: oklch(27% 0.01 265);
+	--semantic-color-border-information: oklch(66% 0.075 218);
+	--semantic-color-focus-ring: oklch(76% 0.085 215);
+	--semantic-color-focus-halo: oklch(76% 0.085 215 / 0.55);
+	--semantic-color-text-primary: oklch(95.5% 0.005 265);
+	--semantic-color-text-secondary: oklch(73% 0.012 265);
+	--semantic-color-text-link: oklch(83% 0.045 220);
+	--semantic-color-text-information: oklch(80% 0.07 215);
+	--semantic-color-text-on-inverse-fill: oklch(18% 0.01 265);
+	--semantic-color-text-on-secondary-fill: oklch(85% 0.01 265);
+	--semantic-color-text-on-secondary-fill-information: oklch(87% 0.045 215);
+	--semantic-color-text-message-sender-1: oklch(80% 0.07 215);
+	--semantic-color-text-code: oklch(86% 0.008 265);
+	--semantic-color-text-code-comment: oklch(68% 0.012 265);
+	--semantic-color-text-code-punctuation: oklch(73% 0.012 265);
+	--semantic-color-text-code-keyword: oklch(80% 0.07 215);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:root:root:not([data-color-scheme]) {
+		--btcjon-sunken: oklch(14.5% 0.007 265);
+		--btcjon-raised: oklch(22% 0.01 265);
+		--btcjon-thumb: oklch(33% 0.012 265);
+		--btcjon-scrollbar: oklch(96% 0.005 265 / 0.18);
+		--btcjon-scrollbar-hover: oklch(96% 0.005 265 / 0.32);
+		--btcjon-selection: oklch(74% 0.085 215 / 0.28);
+		--semantic-shadow-popup: 0 1px 2px oklch(0% 0 0 / 0.3), 0 12px 32px -8px oklch(0% 0 0 / 0.6);
+		--semantic-shadow-sticky: 0 6px 12px -6px oklch(0% 0 0 / 0.4);
+		--semantic-color-background-activity: oklch(96% 0.005 265 / 0.04);
+		--semantic-color-background-backdrop: oklch(8% 0.005 265 / 0.6);
+		--semantic-color-background-canvas: oklch(17.5% 0.008 265);
+		--semantic-color-background-surface: oklch(20% 0.009 265);
+		--semantic-color-background-skeleton: oklch(27% 0.01 265);
+		--semantic-color-background-switch: oklch(56% 0.012 265);
+		--semantic-color-background-fill-secondary: oklch(23.5% 0.01 265);
+		--semantic-color-background-fill-secondary-hover: oklch(26.5% 0.011 265);
+		--semantic-color-background-fill-secondary-active: oklch(30% 0.012 265);
+		--semantic-color-background-fill-secondary-information: oklch(27% 0.032 222);
+		--semantic-color-background-fill-secondary-information-hover: oklch(30% 0.037 222);
+		--semantic-color-background-fill-secondary-information-active: oklch(33.5% 0.042 222);
+		--semantic-color-background-fill-inverse: oklch(94% 0.005 265);
+		--semantic-color-background-fill-inverse-hover: oklch(87% 0.007 265);
+		--semantic-color-background-fill-inverse-active: oklch(81% 0.008 265);
+		--semantic-color-background-fill-primary: oklch(48% 0.075 225);
+		--semantic-color-background-fill-primary-hover: oklch(52% 0.08 225);
+		--semantic-color-background-fill-primary-active: oklch(45% 0.07 225);
+		--semantic-color-background-fill-primary-information: oklch(48% 0.075 225);
+		--semantic-color-background-fill-primary-information-hover: oklch(52% 0.08 225);
+		--semantic-color-background-fill-primary-information-active: oklch(45% 0.07 225);
+		--semantic-color-background-fill-primary-neutral: oklch(44% 0.012 265);
+		--semantic-color-background-fill-primary-neutral-hover: oklch(49% 0.012 265);
+		--semantic-color-background-fill-primary-neutral-active: oklch(53% 0.012 265);
+		--semantic-color-background-fill-selected: oklch(74% 0.085 215);
+		--semantic-color-background-fill-selected-hover: oklch(78% 0.085 215);
+		--semantic-color-background-fill-selected-active: oklch(70% 0.08 215);
+		--semantic-color-background-fill-ghost-hover: oklch(96% 0.005 265 / 0.06);
+		--semantic-color-background-fill-ghost-active: oklch(96% 0.005 265 / 0.1);
+		--semantic-color-background-fill-ghost-neutral-hover: oklch(96% 0.005 265 / 0.06);
+		--semantic-color-background-fill-ghost-neutral-active: oklch(96% 0.005 265 / 0.1);
+		--semantic-color-background-fill-ghost-information-hover: oklch(78% 0.09 215 / 0.1);
+		--semantic-color-background-fill-ghost-information-active: oklch(78% 0.09 215 / 0.16);
+		--semantic-color-border-edge: oklch(96% 0.005 265 / 0.09);
+		--semantic-color-border-primary: oklch(54% 0.012 265);
+		--semantic-color-border-secondary: oklch(27% 0.01 265);
+		--semantic-color-border-information: oklch(66% 0.075 218);
+		--semantic-color-focus-ring: oklch(76% 0.085 215);
+		--semantic-color-focus-halo: oklch(76% 0.085 215 / 0.55);
+		--semantic-color-text-primary: oklch(95.5% 0.005 265);
+		--semantic-color-text-secondary: oklch(73% 0.012 265);
+		--semantic-color-text-link: oklch(83% 0.045 220);
+		--semantic-color-text-information: oklch(80% 0.07 215);
+		--semantic-color-text-on-inverse-fill: oklch(18% 0.01 265);
+		--semantic-color-text-on-secondary-fill: oklch(85% 0.01 265);
+		--semantic-color-text-on-secondary-fill-information: oklch(87% 0.045 215);
+		--semantic-color-text-message-sender-1: oklch(80% 0.07 215);
+		--semantic-color-text-code: oklch(86% 0.008 265);
+		--semantic-color-text-code-comment: oklch(68% 0.012 265);
+		--semantic-color-text-code-punctuation: oklch(73% 0.012 265);
+		--semantic-color-text-code-keyword: oklch(80% 0.07 215);
+	}
+}
+
+/* Asked for more contrast: hairlines become lines, quiet text full text. */
+@media (prefers-contrast: more) {
+	:root:root:root:root:root {
+		--semantic-color-border-secondary: var(--semantic-color-border-primary);
+		--semantic-color-border-edge: var(--semantic-color-border-primary);
+		--semantic-color-text-secondary: var(--semantic-color-text-on-secondary-fill);
+	}
+}
